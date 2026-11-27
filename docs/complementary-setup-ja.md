@@ -107,3 +107,51 @@ Options...
 ```
 
 Unboundはリアル寄りの **Unbound** スタイル、ReimaginedはMinecraftらしさを残す **Reimagined** スタイルです。どちらもZIPを解凍せずに読み込んでください。
+
+## おすすめ設定（Reimagined）
+
+まずは次の設定がおすすめです。見た目を保ちながら重さを抑えたい場合は「軽量設定」から始めてください。項目名はEaglercraftのバージョンやシェーダーの設定画面によって少し異なる場合があります。
+
+### 軽量設定（重いPC・Chromebook向け）
+
+```text
+Graphics / Profile        → Potato または Low
+Render Distance           → 6～8 chunks
+Shadow Quality            → Low
+Shadow Distance           → 80～120
+Clouds                    → Off または Low
+Volumetric Lighting       → Off
+Reflections               → Off または Low
+Bloom                     → Off
+Depth of Field            → Off
+Motion Blur               → Off
+Ambient Occlusion         → On（重ければOff）
+TAA / Anti-Aliasing       → On（重ければOff）
+```
+
+### 標準設定（見た目と軽さのバランス）
+
+```text
+Graphics / Profile        → Medium または High
+Render Distance           → 8～10 chunks
+Shadow Quality            → Medium
+Shadow Distance           → 120～160
+Clouds                    → Fast または Low
+Volumetric Lighting       → Low
+Reflections               → Low
+Bloom                     → Low
+Depth of Field            → Off
+Motion Blur               → Off
+Ambient Occlusion         → On
+TAA / Anti-Aliasing       → On
+```
+
+### Minecraftらしさを優先する設定
+
+空や光を派手にしすぎたくない場合は、`Bloom`、`Motion Blur`、`Depth of Field`、`Volumetric Lighting`をオフまたは低にします。水面や反射が重い場合は`Reflections`を低にし、雲が重い場合は`Clouds`をオフにしてください。
+
+### カクつくときの調整順
+
+カクつく場合は、最初に`Render Distance`を6～8 chunksへ下げます。それでも重ければ、`Shadow Quality`、`Shadow Distance`、`Reflections`、`Volumetric Lighting`の順に下げてください。画面の解像度を下げられる場合は、それも効果があります。設定を一度に全部変更せず、1項目ずつ変更すると原因を確認しやすくなります。
+
+設定変更後は、シェーダー画面の`Apply`を押してからゲームへ戻ってください。
