@@ -1,6 +1,6 @@
 # Eaglercraft 26.3（ブラウザ版Minecraft）
 
-ブラウザだけで動く Eaglercraft **26.3** クライアントのミラーです。インストール不要で、GitHub Pages からそのまま遊べます。
+ブラウザだけで動く Eaglercraft **26.3** クライアントのミラーです。インストール不要で、静的ホスティングに配置してブラウザから遊べます。
 
 - バージョン: `Eaglercraft 26.3 (zeus/master)`
 - ファイル: 単一HTML（約77.5 MB、ゲーム本体・アセット・サウンドを内包）
@@ -9,7 +9,7 @@
 
 ## 遊び方
 
-1. GitHub Pages の URL を開く（初回は読み込みに時間がかかります）
+1. `index.html` をGitHub Pagesなどの静的ホスティングへ配置して開く（初回は読み込みに時間がかかります）
 2. ユーザー名を決めて Done
 3. Singleplayer でワールド作成、または Multiplayer でサーバーに接続
 
@@ -44,3 +44,8 @@
 ## English
 
 A mirror of the Eaglercraft **26.3** (`zeus/master`) browser client, playable directly from GitHub Pages. Single self-contained HTML file (~77.5 MB). Not affiliated with Mojang or Microsoft; Minecraft-related assets remain the property of their owners. This repository claims no ownership and exists for personal archival use only.
+
+
+## GitHub Pagesについて
+
+このリポジトリには実行用の `index.html` が含まれています。GitHub Pagesを使う場合は、リポジトリの Settings → Pages で `main` ブランチのルートを選択してください。なお、現時点ではGitHub Actionsによる自動デプロイは設定していません。
