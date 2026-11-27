@@ -33,6 +33,7 @@
 詳しい手順は [日本語導入ガイド](docs/complementary-setup-ja.md) を参照してください。公式ZIPのダウンロード、ゲーム内の `Shader Packs... → Import ZIP...` の操作、`not a zipfile` エラーの対処を説明しています。
 
 公式ダウンロード: [ComplementaryUnbound_r5.10.zip](https://cdn.modrinth.com/data/R6NEzAwj/versions/QJiYQisE/ComplementaryUnbound_r5.10.zip)
+見た目をMinecraftらしくしたい場合は、[ComplementaryReimagined_r5.10.zip](https://cdn.modrinth.com/data/HVnmMxH1/versions/RKfUB9VC/ComplementaryReimagined_r5.10.zip)を使ってください。
 
 ## 入手元
 

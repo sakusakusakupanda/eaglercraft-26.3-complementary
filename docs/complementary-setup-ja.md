@@ -84,3 +84,26 @@ Complementary側の設定も、最初は軽いプリセットを選んでくだ�
 ComplementaryのZIP本体は作者のライセンスにより、直接再配布できません。このリポジトリにはZIPを収録せず、公式ダウンロードリンクだけを掲載しています。通常のMinecraft Java版向けのIrisやOptiFineは、Eaglercraft 26.3には別途インストールしません。
 
 EaglercraftおよびMinecraft関連の権利は各権利者に帰属します。Mojang/Microsoftの公式製品ではありません。
+
+## 見た目が違う場合：Reimagined版
+
+Unboundはリアル寄りの見た目なので、Minecraftらしい雰囲気を期待している場合は **Complementary Reimagined** の方が適しています。ReimaginedはバニラMinecraftの特徴を残したスタイルです。
+
+[ComplementaryReimagined_r5.10.zip（公式）](https://cdn.modrinth.com/data/HVnmMxH1/versions/RKfUB9VC/ComplementaryReimagined_r5.10.zip)
+
+ゲーム内で次のように切り替えます。
+
+```text
+Options...
+  → Video Settings...
+    → Quality
+      → Shader Packs...
+        → 現在のUnboundを選択
+        → Delete
+        → Import ZIP...
+        → ComplementaryReimagined_r5.10.zip
+        → ComplementaryReimagined_r5.10を選択
+        → Apply
+```
+
+Unboundはリアル寄りの **Unbound** スタイル、ReimaginedはMinecraftらしさを残す **Reimagined** スタイルです。どちらもZIPを解凍せずに読み込んでください。
