@@ -28,6 +28,12 @@
 | T | チャット |
 | Esc | ポーズメニュー |
 
+## Complementary Shadersの導入手順
+
+詳しい手順は [日本語導入ガイド](docs/complementary-setup-ja.md) を参照してください。公式ZIPのダウンロード、ゲーム内の `Shader Packs... → Import ZIP...` の操作、`not a zipfile` エラーの対処を説明しています。
+
+公式ダウンロード: [ComplementaryUnbound_r5.10.zip](https://cdn.modrinth.com/data/R6NEzAwj/versions/QJiYQisE/ComplementaryUnbound_r5.10.zip)
+
 ## 入手元
 
 - 元ファイル: [TheScrunkliest82/eaglercraft-versions の `eagler26.3` リリース](https://github.com/TheScrunkliest82/eaglercraft-versions/releases/tag/eagler26.3)
