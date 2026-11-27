@@ -155,3 +155,11 @@ TAA / Anti-Aliasing       → On
 カクつく場合は、最初に`Render Distance`を6～8 chunksへ下げます。それでも重ければ、`Shadow Quality`、`Shadow Distance`、`Reflections`、`Volumetric Lighting`の順に下げてください。画面の解像度を下げられる場合は、それも効果があります。設定を一度に全部変更せず、1項目ずつ変更すると原因を確認しやすくなります。
 
 設定変更後は、シェーダー画面の`Apply`を押してからゲームへ戻ってください。
+
+## Irisについて
+
+IrisはMinecraft **Java Edition**用のシェーダーMODです。FabricまたはQuiltとJava版Minecraftに組み込んで使う仕組みのため、Eaglercraft 26.3の単一HTMLへIrisのJARを追加して動かすことはできません。Eaglercraftはブラウザ上で動く別実装であり、Java版のMODをそのまま読み込めないためです。
+
+YouTubeで見るIris版のComplementaryと同じ見た目にしたい場合は、Minecraft Java EditionにFabricとIrisを導入してください。Eaglercraftで使えるのは、Eaglercraft側に実装されているシェーダー機能と、Eaglercraftで読み込める形式のシェーダーパックです。
+
+したがって、このリポジトリのEaglercraft本体にIrisを追加するのではなく、Eaglercraft用の設定で軽量化するか、Java Edition + Irisを別に使う必要があります。

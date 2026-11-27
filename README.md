@@ -56,3 +56,5 @@ A mirror of the Eaglercraft **26.3** (`zeus/master`) browser client, playable di
 ## GitHub Pagesについて
 
 このリポジトリには実行用の `index.html` が含まれています。GitHub Pagesを使う場合は、リポジトリの Settings → Pages で `main` ブランチのルートを選択してください。なお、現時点ではGitHub Actionsによる自動デプロイは設定していません。
+
+> **Irisについて:** IrisはJava Edition用MODのため、EaglercraftのHTMLへそのまま追加することはできません。YouTubeのIris版と同じ見た目にするには、Java Edition + Fabric + Irisを使用してください。
