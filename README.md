@@ -40,7 +40,7 @@
 - 元ファイル: [TheScrunkliest82/eaglercraft-versions の `eagler26.3` リリース](https://github.com/TheScrunkliest82/eaglercraft-versions/releases/tag/eagler26.3)
 - SHA-256: `1bae685a6df0f339b7edd5f7da538c8c312601fe381325311ccc5269417f340f`
 
-本リポジトリは上記ファイルをそのまま収録した非公式ミラーです。改変は加えていません。
+この Eaglercraft クライアントは上記ファイルをそのまま収録した非公式ミラーで、HTML自体に改変は加えていません。
 
 ## 注意事項
 
@@ -58,3 +58,7 @@ A mirror of the Eaglercraft **26.3** (`zeus/master`) browser client, playable di
 このリポジトリには実行用の `index.html` が含まれています。GitHub Pagesを使う場合は、リポジトリの Settings → Pages で `main` ブランチのルートを選択してください。なお、現時点ではGitHub Actionsによる自動デプロイは設定していません。
 
 > **Irisについて:** IrisはJava Edition用MODのため、EaglercraftのHTMLへそのまま追加することはできません。YouTubeのIris版と同じ見た目にするには、Java Edition + Fabric + Irisを使用してください。
+
+## Dreamveil（Fabric mod）
+
+Minecraft 26.3向けFabric mod「Dreamveil」のソースは [`dreamveil/`](dreamveil/) にあります。EaglercraftのHTMLクライアントとは別のJavaプロジェクトです。ビルド方法、検証状況、既知の注意点は [`dreamveil/README.md`](dreamveil/README.md) を参照してください。

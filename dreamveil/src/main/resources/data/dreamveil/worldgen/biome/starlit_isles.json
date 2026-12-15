@@ -1,0 +1,40 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "water_color": "#c88cff"
+  },
+  "attributes": {
+    "minecraft:visual/sky_color": "#2a1a5a",
+    "minecraft:visual/fog_color": "#2a1a5a",
+    "minecraft:visual/water_fog_color": "#201040",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:end_rod"
+        },
+        "probability": 0.006
+      }
+    ]
+  },
+  "carvers": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "dreamveil:spire_void_prism_small",
+      "dreamveil:spire_void_prism_tall",
+      "dreamveil:spire_nebula_stone_small",
+      "dreamveil:spire_nebula_stone_tall"
+    ],
+    []
+  ]
+}

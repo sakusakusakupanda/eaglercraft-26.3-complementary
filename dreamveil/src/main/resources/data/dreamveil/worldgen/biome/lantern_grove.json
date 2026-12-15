@@ -1,0 +1,61 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.8,
+  "downfall": 0.6,
+  "effects": {
+    "water_color": "#ffb86b",
+    "grass_color": "#f4d36a",
+    "foliage_color": "#ffa8c8"
+  },
+  "attributes": {
+    "minecraft:visual/sky_color": "#ffd9a8",
+    "minecraft:visual/fog_color": "#ffe8c8",
+    "minecraft:visual/water_fog_color": "#c87a30",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:cherry_leaf"
+        },
+        "probability": 0.006
+      }
+    ]
+  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "features": [
+    [],
+    [],
+    [
+      "minecraft:amethyst_geode"
+    ],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_diamond",
+      "minecraft:ore_lapis"
+    ],
+    [],
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava"
+    ],
+    [
+      "minecraft:trees_cherry",
+      "dreamveil:spire_crystal_bricks_small",
+      "dreamveil:spire_crystal_bricks_tall",
+      "dreamveil:spire_dream_stone_small",
+      "dreamveil:spire_dream_stone_tall"
+    ],
+    []
+  ]
+}

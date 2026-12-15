@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:block_column",
+  "direction": "up",
+  "layers": [
+    {
+      "height": 3,
+      "provider": {
+        "Name": "dreamveil:void_prism"
+      }
+    }
+  ]
+}

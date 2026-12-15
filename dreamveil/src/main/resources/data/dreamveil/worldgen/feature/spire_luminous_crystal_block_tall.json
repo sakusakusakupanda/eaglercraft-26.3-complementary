@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:block_column",
+  "direction": "up",
+  "layers": [
+    {
+      "height": 8,
+      "provider": {
+        "Name": "dreamveil:luminous_crystal_block"
+      }
+    }
+  ]
+}

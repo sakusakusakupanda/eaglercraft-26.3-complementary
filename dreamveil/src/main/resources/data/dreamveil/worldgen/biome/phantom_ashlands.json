@@ -1,0 +1,48 @@
+{
+  "has_precipitation": false,
+  "temperature": 2.0,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#ff9a6a"
+  },
+  "attributes": {
+    "minecraft:visual/sky_color": "#4a4a68",
+    "minecraft:visual/fog_color": "#4a4a68",
+    "minecraft:visual/water_fog_color": "#401020",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:soul"
+        },
+        "probability": 0.006
+      }
+    ]
+  },
+  "carvers": [
+    "minecraft:nether_cave"
+  ],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_ancient_debris_large"
+    ],
+    [
+      "minecraft:ore_quartz_nether"
+    ],
+    [
+      "minecraft:ore_gold_nether"
+    ],
+    [
+      "dreamveil:spire_ashen_bloom_stone_small_floating",
+      "dreamveil:spire_ashen_bloom_stone_tall_floating",
+      "dreamveil:spire_void_prism_small_floating",
+      "dreamveil:spire_void_prism_tall_floating"
+    ],
+    []
+  ]
+}

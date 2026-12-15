@@ -1,0 +1,62 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.2,
+  "downfall": 0.8,
+  "effects": {
+    "water_color": "#7a7bff",
+    "grass_color": "#58e0a8",
+    "foliage_color": "#b48cff"
+  },
+  "attributes": {
+    "minecraft:visual/sky_color": "#7d6bff",
+    "minecraft:visual/fog_color": "#a58cff",
+    "minecraft:visual/water_fog_color": "#4b3fb0",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:glow"
+        },
+        "probability": 0.006
+      }
+    ],
+    "minecraft:visual/ambient_light_color": "#141036"
+  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "features": [
+    [],
+    [],
+    [
+      "minecraft:amethyst_geode"
+    ],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_diamond",
+      "minecraft:ore_lapis"
+    ],
+    [],
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava"
+    ],
+    [
+      "minecraft:trees_cherry",
+      "dreamveil:spire_aurora_stone_small",
+      "dreamveil:spire_aurora_stone_tall",
+      "dreamveil:spire_luminous_crystal_block_small",
+      "dreamveil:spire_luminous_crystal_block_tall"
+    ],
+    []
+  ]
+}

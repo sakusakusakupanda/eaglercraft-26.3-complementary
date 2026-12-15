@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stone",
+    "dreamveil:dream_shard"
+  ],
+  "result": {
+    "id": "dreamveil:dream_stone",
+    "count": 2
+  }
+}

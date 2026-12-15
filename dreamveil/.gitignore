@@ -1,0 +1,5 @@
+.gradle/
+build/
+run/
+hs_err_pid*.log
+*.hprof

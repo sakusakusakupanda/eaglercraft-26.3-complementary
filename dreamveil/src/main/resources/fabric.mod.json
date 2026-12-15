@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "dreamveil",
+  "version": "${version}",
+  "name": "Dreamveil (幻夢の帳)",
+  "description": "Fantasy biomes, glowing blocks, dungeons and dungeon monsters for the Overworld, Nether and End. Designed for Complementary shaders.",
+  "authors": [
+    "You"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.dreamveil.Dreamveil"
+    ],
+    "client": [
+      "dev.dreamveil.client.DreamveilClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

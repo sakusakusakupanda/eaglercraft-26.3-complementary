@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minecraft:block/dirt",
+    "top": "dreamveil:block/starlit_soil_top",
+    "side": "dreamveil:block/starlit_soil_side"
+  }
+}
