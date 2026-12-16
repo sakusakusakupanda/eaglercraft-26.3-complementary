@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block_column",
+  "direction": "up",
+  "layers": [
+    {
+      "height": 4,
+      "provider": {
+        "Name": "minecraft:cherry_log"
+      }
+    },
+    {
+      "height": 3,
+      "provider": {
+        "Name": "dreamveil:blossom_leaves"
+      }
+    }
+  ]
+}

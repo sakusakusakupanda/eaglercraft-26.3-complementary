@@ -1,6 +1,7 @@
 package dev.dreamveil.registry;
 
 import dev.dreamveil.Dreamveil;
+import dev.dreamveil.block.GlowFlowerBlock;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.core.Registry;
@@ -29,8 +30,30 @@ public final class ModBlocks {
     public static final Block DUNGEON_BRICKS = reg("dungeon_bricks", 0, 3.0f, SoundType.DEEPSLATE_BRICKS, MapColor.COLOR_GRAY, true);
     public static final Block RUNE_STONE = reg("rune_stone", 8, 3.0f, SoundType.DEEPSLATE_BRICKS, MapColor.COLOR_CYAN, true);
 
+    // transparent / cut-out blocks: the render layer is chosen automatically from the texture in 26.x
+    public static final Block AURORA_GLASS = regSoft("aurora_glass", 8, 0.3f, SoundType.GLASS, MapColor.COLOR_CYAN);
+    public static final Block LUMINA_LEAVES = regSoft("lumina_leaves", 7, 0.2f, SoundType.GRASS, MapColor.COLOR_CYAN);
+    public static final Block BLOSSOM_LEAVES = regSoft("blossom_leaves", 5, 0.2f, SoundType.GRASS, MapColor.COLOR_PINK);
+
+    public static final Block MOON_BLOOM = regFlower("moon_bloom", 9, MapColor.COLOR_LIGHT_BLUE);
+    public static final Block STAR_LILY = regFlower("star_lily", 10, MapColor.COLOR_PINK);
+    public static final Block VOID_ORCHID = regFlower("void_orchid", 11, MapColor.COLOR_PURPLE);
+
+    private static ResourceKey<Block> blockKey(String name) {
+        return ResourceKey.create(Registries.BLOCK, Dreamveil.id(name));
+    }
+
+    private static Block add(String name, ResourceKey<Block> key, Block block) {
+        Registry.register(BuiltInRegistries.BLOCK, key, block);
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Dreamveil.id(name));
+        Registry.register(BuiltInRegistries.ITEM, itemKey,
+                new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
+        ALL.put(name, block);
+        return block;
+    }
+
     private static Block reg(String name, int light, float hardness, SoundType sound, MapColor color, boolean needsTool) {
-        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Dreamveil.id(name));
+        ResourceKey<Block> key = blockKey(name);
         BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
                 .mapColor(color)
                 .strength(hardness, 6.0f)
@@ -40,12 +63,34 @@ public final class ModBlocks {
         if (needsTool) {
             props = props.requiresCorrectToolForDrops();
         }
-        Block block = Registry.register(BuiltInRegistries.BLOCK, key, new Block(props));
-        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Dreamveil.id(name));
-        Registry.register(BuiltInRegistries.ITEM, itemKey,
-                new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
-        ALL.put(name, block);
-        return block;
+        return add(name, key, new Block(props));
+    }
+
+    private static Block regSoft(String name, int light, float hardness, SoundType sound, MapColor color) {
+        ResourceKey<Block> key = blockKey(name);
+        BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
+                .mapColor(color)
+                .strength(hardness)
+                .sound(sound)
+                .lightLevel(state -> light)
+                .noOcclusion()
+                .isSuffocating((state, level, pos) -> false)
+                .isViewBlocking((state, level, pos, box) -> false)
+                .setId(key);
+        return add(name, key, new Block(props));
+    }
+
+    private static Block regFlower(String name, int light, MapColor color) {
+        ResourceKey<Block> key = blockKey(name);
+        BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
+                .mapColor(color)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .lightLevel(state -> light)
+                .noOcclusion()
+                .setId(key);
+        return add(name, key, new GlowFlowerBlock(props));
     }
 
     public static void init() {

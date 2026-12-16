@@ -10,8 +10,32 @@ base {
     archivesName = project.archives_base_name
 }
 
+def useBiomeApi = project.findProperty('biomeapi') == 'true'
+
+repositories {
+    if (useBiomeApi) {
+        exclusiveContent {
+            forRepository { maven { name = "Modrinth"; url = "https://api.modrinth.com/maven" } }
+            filter { includeGroup "maven.modrinth" }
+        }
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            if (!useBiomeApi) {
+                exclude 'dev/dreamveil/compat/**'
+            }
+        }
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    if (useBiomeApi) {
+        implementation "maven.modrinth:jone500-biome-api:1.1.0+26.3"
+    }
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }

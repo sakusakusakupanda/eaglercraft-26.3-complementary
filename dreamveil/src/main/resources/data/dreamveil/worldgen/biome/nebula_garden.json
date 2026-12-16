@@ -16,7 +16,22 @@
         },
         "probability": 0.01
       }
-    ]
+    ],
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "monster": [
+            {
+              "type": "minecraft:enderman",
+              "count": 4,
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    }
   },
   "carvers": [],
   "features": [
@@ -30,12 +45,13 @@
     [],
     [],
     [
-      "dreamveil:spire_nebula_stone_small",
-      "dreamveil:spire_nebula_stone_tall",
+      "dreamveil:spire_luminous_crystal_block_small",
+      "dreamveil:spire_luminous_crystal_block_tall",
       "dreamveil:spire_void_prism_small",
       "dreamveil:spire_void_prism_tall",
-      "dreamveil:spire_luminous_crystal_block_small",
-      "dreamveil:spire_luminous_crystal_block_tall"
+      "dreamveil:spire_nebula_stone_small",
+      "dreamveil:spire_nebula_stone_tall",
+      "dreamveil:flower_void_orchid"
     ],
     []
   ]

@@ -1,34 +1,39 @@
 # Dreamveil (幻夢の帳) - Fabric mod for Minecraft 26.3
 
 幻想的なバイオーム・発光ブロック・ダンジョン・ダンジョン専用モブを追加するmodです。
-Complementary シェーダー（Iris）で映えるように、発光ブロックには labPBR の `_s.png`（エミッシブ）を同梱しています。
+Complementary シェーダー（Iris）向けに、発光ブロックへ labPBR の `_s.png`（エミッシブ）を同梱しています。
 
 ## ビルド
-必要: JDK 25、インターネット接続（初回）
-Gradle 9.6.0 のWrapperは同梱済みです。
+JDK 25 が必要です。
 ```
 ./gradlew build                  # build/libs/dreamveil-0.1.0.jar
-./gradlew runClient              # クライアント起動
+./gradlew runClient
+./gradlew build -Pworldgen=false # セーフモード（バイオーム無し）
 ```
-ワールド生成の読み込みエラーが出る場合の「セーフモード」:
-```
-./gradlew build -Pworldgen=false           # バイオーム無し（ブロック/アイテム/モブ/ダンジョンのみ）
-```
+
+## 検証状況
+2026-12-16: Gradle 9.6.0 / Java 25 / Fabric Loom 1.17.21 で `compileJava` 成功。`runClient` は実行環境で `org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0` を解決できず、クライアント起動・ゲーム内動作は未確認です（詳細は `KNOWN_RISKS.md`）。
 
 ## 中身
-- ブロック 11種 + アイテム1種（クリエイティブタブ「幻夢の帳」）
+- ブロック 17種 + アイテム1種（クリエイティブタブ「幻夢の帳」）
+  - 通常ブロック11、**半透明ガラス1（極光ガラス）**、**葉2（輝葉・夢桜の葉）**、**発光する花3（月見草・星百合・虚空蘭）**
+  - 透明/切り抜きの描画方法は、26.x ではテクスチャの透明度から自動で決まります（コード側の登録は不要）
 - 現世バイオーム 6 / ネザー 4 / エンド 3（計13）
-- ダンジョン3種（現世=はしご付き縦穴の地下迷宮、ネザー、エンド）。新規生成チャンクに確率で出現
-- 専用モブ3種: 虚ろの騎士 / ルーンの射手 / 夢の番人(ミニボス)
-- ワールドプリセット「Dreamveil」
+  - 現世では、花・幹と葉の「花柱」・水晶の柱が生えます
+  - **自然スポーン設定済み**（`minecraft:gameplay/natural_mob_spawns`。現世/ネザー/エンドそれぞれ バニラ相当）
+- ダンジョン3種（現世・ネザー・エンド）、専用モブ3種（虚ろの騎士 / ルーンの射手 / 夢の番人）
+- ワールドプリセット「Dreamveil」（全面が幻想バイオーム）
+
+## 現世バイオームを通常ワールドへ混ぜる（JONE500 Biome API）
+26.3 に対応した JONE500 Biome API を使います。ただし API の import 先（パッケージ名）を確認できなかったため、**既定では無効**です。
+1. `gradle.properties` で `biomeapi=true` にする
+2. `src/main/java/dev/dreamveil/compat/OverworldBiomes.java` を開き、赤くなった `BiomeRegion` と `BiomeReplacements` に IDE で import を追加（IntelliJ: Alt+Enter → Import class）
+3. `./gradlew runClient`（配布時は Biome API の jar を mods に入れる。Modrinth: jone500-biome-api 1.1.0+26.3）
+4. **新しいワールド**を作る（既存ワールドの生成済みチャンクは変わりません）。F3 に `Biome API region` が出れば成功
 
 ## 使い方
-- 現世の新バイオームは **ワールド作成 → ワールドタイプ「Dreamveil」** で全面に出ます（現世・ネザーとも幻想バイオームのみ）。
-- ネザー/エンドのバイオームは通常ワールドにも Fabric API 経由で混ざります。
+- 幻想バイオームだけの世界: ワールド作成 → ワールドタイプ「Dreamveil」
 - モブ確認: `/summon dreamveil:hollow_knight` / `rune_archer` / `dream_warden`
-- ダンジョン確認: 新しい地形を歩くと確率で生成（現世は地表に水晶の柱が目印）
+- ダンジョン: 新規生成チャンクに確率で出現（現世は地表の水晶の柱が目印）
 
-## 検証状況（重要）
-JDK 25、Gradle 9.6.0、Fabric Loom 1.17.21 で **`compileJava` と `processResources` の成功を確認済み**です。
-`runClient` はMinecraft 26.3とFabric Loaderを起動し、Dreamveilのロードまで進みましたが、このARM64環境でx64版JDKを使った実行はOpenGL初期化時に `There is no OpenGL context management API available` で停止しました。ARM64版JDKでの再試行も、`org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0` の依存解決で止まりました。メインメニュー・ワールド生成・描画は未確認です。
-詳細は同梱の `KNOWN_RISKS.md` を参照してください。
+詳細・未検証の部分は `KNOWN_RISKS.md` を参照。

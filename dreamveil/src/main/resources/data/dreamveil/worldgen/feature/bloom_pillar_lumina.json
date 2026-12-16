@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block_column",
+  "direction": "up",
+  "layers": [
+    {
+      "height": 4,
+      "provider": {
+        "Name": "minecraft:warped_stem"
+      }
+    },
+    {
+      "height": 3,
+      "provider": {
+        "Name": "dreamveil:lumina_leaves"
+      }
+    }
+  ]
+}

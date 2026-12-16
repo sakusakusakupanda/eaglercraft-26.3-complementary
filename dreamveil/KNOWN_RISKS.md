@@ -1,15 +1,13 @@
-# 既知のリスク（未検証部分）
+# 既知のリスク / 未検証の部分
 
-1. JDK 25 / Gradle 9.6.0 / Fabric Loom 1.17.21 で `compileJava` と `processResources` は成功。
-   `runClient` はFabric LoaderがDreamveilを検出した後、OpenGL初期化で
-   `There is no OpenGL context management API available` となり停止。ARM64版JDKでの再試行も
-   `org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0` の依存解決で止まったため、メニュー・ワールド生成・描画は未検証。
-2. モブのレンダラー: `getTextureLocation` の署名が違うとカスタムテクスチャが当たらず、バニラ見た目のままになる（クラッシュはしない）。
-3. ワールド生成JSON(26.3形式): biome/feature/placed_feature/world_preset。誤りがあるとワールド読み込み時にエラーになる。
-   その場合は `-Pworldgen=false` で再ビルドすると回避できる。
-4. バイオーム内の自然スポーン: 26.3 で spawners がバイオームJSONから環境属性へ移動したため設定していない。
-   Dreamveil バイオームでは自然スポーンが無い/バニラ既定になる可能性あり（要確認）。
-5. 現世の新バイオームを通常ワールドの既存バイオームに混ぜる処理は入っていない（TerraBlender相当が26.3で必要）。
-   ワールドプリセット「Dreamveil」で全面的に使う方式。
-6. ネザー/エンドは Fabric API の `NetherBiomes` / `TheEndBiomes` を使用。シグネチャ変更の可能性あり。
-7. 透明ブロック(ガラス・葉・花)は 26.x のレンダリング変更が大きいため v1 では未追加。
+1. 現世バイオームの通常ワールドへの混合は JONE500 Biome API 経由（READMEの手順）。import 先が未確認のため手動で補完が必要。
+2. 敵のカスタムテクスチャ: レンダラーの `getTextureLocation` を上書きしている。反映されない場合はバニラの見た目のままになる（クラッシュはしない）。
+3. 自然スポーンはバニラ相当の敵/動物のみ。Dreamveil の専用モブはダンジョン限定（SpawnPlacements の 26.3 API が未確認のため、自然スポーンには入れていない）。
+4. 花は設置先チェック（下が地面でなくても置ける/土を壊しても残る）を入れていない。
+5. 葉は腐らない装飾ブロック（木から作る仕組みなし）。ワールド生成では「幹+葉の花柱」として生える。
+6. ワールド生成JSON (26.3形式): 誤りがあるとワールド読み込みエラー。その場合は `-Pworldgen=false`。
+7. 地物の並び順: バイオーム間で順序が食い違うと「Feature order cycle」でワールドが読めない。
+   本版では独自地物を全バイオーム共通の順に並べ替えている（旧版は一部のバイオームで順序が食い違っていた）。
+   バニラ地物（鉱石の並びなど）は1.21系の順序に合わせているが、26.3 での再確認は未実施。
+8. Javaソースは2026-12-16に Gradle 9.6.0 / Java 25 / Fabric Loom 1.17.21 で `compileJava` 成功。ゲーム内動作の確認とは別。
+9. `runClient` は未確認。ARM64 Javaで試した際、依存 `org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0` をMaven Centralから解決できず、クライアント起動前に停止した。クライアント画面・ワールド生成・描画・ゲーム内イベントは未検証。
